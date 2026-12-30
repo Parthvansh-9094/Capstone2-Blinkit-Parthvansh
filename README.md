@@ -1,6 +1,3 @@
-# Capstone2-Blinkit-Parthvansh
-[README.md](https://github.com/user-attachments/files/36977230/README.md)
-
 # Blinkit Delivery SLA Diagnostic
 
 ## A1. Data cleaning
@@ -57,14 +54,14 @@ SQL and pandas agree on the overall and city figures. Weeks 44 to 47 are weeks 1
 ## A4. Stakeholders
 | Quadrant | Roles | Action |
 |---|---|---|
-| High influence, high interest | Regional operations director, City operations heads | Weekly Monday review |
-| High influence, low interest | Finance | Finance — Cost-impact sign-off |
-| High Practical influence, high interest | Dark-store managers | Two-way feedback |
-| Working partner for logs & dashboard | Data partners | Keep informed |
+| High influence, high interest | Regional operations director, city operations heads | Manage closely: weekly Monday review |
+| High influence, low interest | Finance | Keep satisfied: cost sign-off |
+| Low influence, high interest | Dark-store managers | Keep informed: two-way feedback |
+| Low influence, low interest | Data team | Monitor: share data needs |
 
 | Ask | Need | Build |
 |---|---|---|
-| Pinpoint which city clusters and evening peak windows drive 10-minute SLA misses | Separate store delays from transit delays to prioritize the top 3–5 problem clusters | Root-cause breakdown (pick vs. dispatch vs. transit lag) and a weekly cluster tracker |
+| Find where the 10-minute misses come from | Know which problems to fix first | Top 3 bottleneck diagnosis and dashboard plan |
 
 The regional operations director needs to review late-delivery patterns weekly so that fixes reach the worst areas first.
 
@@ -77,7 +74,7 @@ day_part  orders  late  on_time
   4. Evening    7387  2197    70.26
     5. Night    1884   134    92.89
 ```
-The majority of late deliveries happen in the evening, where on-time compliance drops to 70.26%. All other times it is nearly 92%, which meets the 90% target.
+The majority of late deliveries happen in the evening, where on-time compliance drops to 70.26%. All other times it is about 92%, which meets the 90% target.
 
 ## B2. Clusters
 ```
@@ -149,7 +146,7 @@ Mumbai F&V vs other Mumbai: gap 1.33, 95% CI 1.20 to 1.45
 Ice Cream vs Grocery, all hours: gap 0.23, 95% CI 0.10 to 0.36
 Ice Cream vs Grocery, outside Evening: gap -0.11, 95% CI -0.25 to 0.02
 ```
-The three main bottlenecks are genuine patterns rather than random noise, as every one of their estimated ranges sits cleanly above zero. Ice cream isn't a problem on its own—outside of evening hours, any gap in delivery time essentially vanishes.
+Ice Cream vs Grocery excludes zero for all hours but includes zero outside the Evening, so Ice Cream is not a bottleneck by itself.
 
 ## C. Dashboard
 See dashboard_spec.md.
