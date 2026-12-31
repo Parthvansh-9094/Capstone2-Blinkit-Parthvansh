@@ -48,6 +48,10 @@ With <= 10 compliance is 84.26%; with < 10 it is 83.38%. 173 orders took exactly
 1   45    85.52
 2   46    83.73
 3   47    81.26
+--- pandas check ---
+Overall: 84.26
+Bengaluru    84.92
+Mumbai       83.60
 ```
 SQL and pandas agree on the overall and city figures. Weeks 44 to 47 are weeks 1 to 4.
 
@@ -78,15 +82,15 @@ The majority of late deliveries happen in the evening, where on-time compliance 
 
 ## B2. Clusters
 ```
-        city       cluster  orders  late  on_time
-0  Bengaluru    Whitefield    2478   633    74.46
-1  Bengaluru   Koramangala    2473   289    88.31
-2  Bengaluru   Indiranagar    2399   276    88.50
-3  Bengaluru    HSR Layout    2475   284    88.53
-4     Mumbai   Lower Parel    2534   420    83.43
-5     Mumbai  Andheri West    2466   404    83.62
-6     Mumbai         Powai    2460   402    83.66
-7     Mumbai        Bandra    2487   405    83.72
+     city      cluster  orders  late  on_time  worst_rank
+Bengaluru   Whitefield    2478   633    74.46           1
+Bengaluru  Koramangala    2473   289    88.31           2
+Bengaluru  Indiranagar    2399   276    88.50           3
+Bengaluru   HSR Layout    2475   284    88.53           4
+   Mumbai  Lower Parel    2534   420    83.43           1
+   Mumbai Andheri West    2466   404    83.62           2
+   Mumbai        Powai    2460   402    83.66           3
+   Mumbai       Bandra    2487   405    83.72           4
 ```
 Whitefield is clearly the weakest area, with only 74.46% on time. In Mumbai the four areas are almost the same, so their ranks do not mean much.
 
